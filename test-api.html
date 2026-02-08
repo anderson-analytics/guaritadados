@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste da API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-result {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+        .success {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        .error {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .info {
+            background: #dbeafe;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+        button {
+            padding: 12px 24px;
+            background: #009970;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #00785a;
+        }
+        pre {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Teste da API - Guarita</h1>
+
+    <div>
+        <button onclick="testarAPI()">🧪 Testar API (list mode=open)</button>
+        <button onclick="limparResultados()">🗑️ Limpar</button>
+    </div>
+
+    <div id="resultados"></div>
+
+    <script>
+        async function testarAPI() {
+            const resultadosDiv = document.getElementById('resultados');
+            const hoje = new Date().toISOString().split('T')[0];
+
+            addResult('info', `Testando API...`);
+            addResult('info', `Data: ${hoje}`);
+
+            try {
+                const url = `api.php?action=list&mode=open&date=${hoje}&q=`;
+                addResult('info', `URL: ${url}`);
+
+                const res = await fetch(url);
+
+                addResult('info', `Status HTTP: ${res.status} ${res.statusText}`);
+
+                if (!res.ok) {
+                    throw new Error(`HTTP error! status: ${res.status}`);
+                }
+
+                const contentType = res.headers.get("content-type");
+                addResult('info', `Content-Type: ${contentType}`);
+
+                const texto = await res.text();
+                addResult('info', `Resposta (texto bruto):`);
+                addResult('info', `<pre>${escapeHtml(texto.substring(0, 500))}</pre>`);
+
+                let data;
+                try {
+                    data = JSON.parse(texto);
+                } catch (e) {
+                    throw new Error('Resposta não é JSON válido: ' + e.message);
+                }
+
+                addResult('success', '✅ JSON válido recebido!');
+                addResult('info', `<pre>${JSON.stringify(data, null, 2)}</pre>`);
+
+                if (data.success) {
+                    const registros = data.registros || [];
+                    addResult('success', `✅ API funcionando! ${registros.length} registros encontrados`);
+
+                    if (registros.length > 0) {
+                        addResult('info', `Primeiro registro:`);
+                        addResult('info', `<pre>${JSON.stringify(registros[0], null, 2)}</pre>`);
+                    }
+                } else {
+                    addResult('error', `❌ API retornou success=false: ${data.message}`);
+                }
+
+            } catch (err) {
+                addResult('error', `❌ ERRO: ${err.message}`);
+                console.error('Erro completo:', err);
+            }
+        }
+
+        function addResult(tipo, mensagem) {
+            const resultadosDiv = document.getElementById('resultados');
+            const div = document.createElement('div');
+            div.className = `test-result ${tipo}`;
+            div.innerHTML = mensagem;
+            resultadosDiv.appendChild(div);
+        }
+
+        function limparResultados() {
+            document.getElementById('resultados').innerHTML = '';
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>

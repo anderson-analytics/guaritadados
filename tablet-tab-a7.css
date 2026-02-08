@@ -1,0 +1,351 @@
+/* CSS Específico para Samsung Galaxy Tab A7 */
+/* Resolução: 2000x1200px (10.4") */
+
+/* Media query específica para Galaxy Tab A7 em modo paisagem (landscape) */
+@media only screen
+  and (min-width: 800px)
+  and (max-width: 1280px)
+  and (min-height: 600px)
+  and (max-height: 900px) {
+
+  /* Aumenta o tamanho dos inputs para facilitar o toque */
+  input,
+  select {
+    padding: 16px 14px !important;
+    font-size: 16px !important;
+    min-height: 50px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Aumenta os labels */
+  label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Aumenta os botões */
+  .btn {
+    padding: 16px 20px !important;
+    font-size: 16px !important;
+    min-height: 52px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Botões do card */
+  .cardBtn {
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+    min-height: 44px !important;
+  }
+
+  /* Ajusta o grid de formulário para ocupar melhor o espaço */
+  .row {
+    gap: 14px !important;
+    margin-bottom: 14px !important;
+  }
+
+  /* Aumenta área de toque dos botões de ação */
+  .actions {
+    gap: 14px !important;
+    margin-top: 12px !important;
+  }
+
+  /* Aumenta campos de busca */
+  .search {
+    min-height: 50px !important;
+    padding: 16px 14px !important;
+    font-size: 16px !important;
+    width: 100% !important;
+    max-width: 300px !important;
+  }
+
+  /* Ajusta o chip de data */
+  .chip {
+    padding: 12px 14px !important;
+    min-height: 50px !important;
+  }
+
+  .chip input {
+    font-size: 16px !important;
+    min-height: 28px !important;
+  }
+
+  /* Aumenta área do usuário */
+  .user {
+    padding: 12px 14px !important;
+    min-height: 50px !important;
+  }
+
+  .userName {
+    font-size: 15px !important;
+  }
+
+  .userRole {
+    font-size: 13px !important;
+  }
+
+  /* Aumenta botões ghost do topbar */
+  .topbarRight .btn.ghost {
+    min-width: 50px !important;
+    min-height: 50px !important;
+    font-size: 20px !important;
+  }
+
+  /* Oculta KPIs no tablet */
+  .kpis {
+    display: none !important;
+  }
+
+  /* Oculta também o subtítulo dos cards já que não há KPIs */
+  #subtitleCards {
+    display: none !important;
+  }
+
+  /* Ajusta grid principal para dar mais espaço ao formulário */
+  .grid2 {
+    grid-template-columns: 1fr 1.5fr !important;
+  }
+
+  /* Ajusta grid de cards */
+  .cardsWrap {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  /* Aumenta tamanho dos cards */
+  .cardItem {
+    padding: 14px !important;
+  }
+
+  .cardTitle {
+    font-size: 15px !important;
+  }
+
+  /* Ajusta navegação */
+  .navItem {
+    padding: 14px 14px !important;
+    font-size: 15px !important;
+    min-height: 50px !important;
+  }
+
+  /* Melhora scroll em tablets */
+  .cardsWrap::-webkit-scrollbar,
+  .tableWrap::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+  }
+
+  .cardsWrap::-webkit-scrollbar-thumb,
+  .tableWrap::-webkit-scrollbar-thumb {
+    border-radius: 5px !important;
+  }
+
+  /* Ajusta tabela */
+  .table th,
+  .table td {
+    padding: 14px !important;
+    font-size: 14px !important;
+  }
+
+  /* Aumenta toggle switch */
+  .toggle {
+    width: 62px !important;
+    height: 36px !important;
+  }
+
+  .toggle::after {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  .toggle.on::after {
+    left: 30px !important;
+  }
+
+  /* Ajusta sidebar se visível */
+  .sidebar {
+    width: 280px !important;
+  }
+
+  /* Ajusta espaçamento do main */
+  .main {
+    padding: 20px 24px !important;
+  }
+
+  /* Melhora topbar */
+  .topbar {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .topbar h1 {
+    font-size: 22px !important;
+  }
+
+  .topbarRight {
+    gap: 10px !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+/* Media query para Galaxy Tab A7 em modo retrato (portrait) */
+@media only screen
+  and (min-width: 600px)
+  and (max-width: 900px)
+  and (min-height: 1000px)
+  and (max-height: 2100px) {
+
+  /* Inputs grandes para toque */
+  input,
+  select {
+    padding: 18px 16px !important;
+    font-size: 18px !important;
+    min-height: 56px !important;
+  }
+
+  label {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Botões maiores */
+  .btn {
+    padding: 18px 24px !important;
+    font-size: 18px !important;
+    min-height: 56px !important;
+  }
+
+  .cardBtn {
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    min-height: 48px !important;
+  }
+
+  /* Grid de formulário em coluna única no retrato */
+  .row {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    margin-bottom: 16px !important;
+  }
+
+  /* Busca ocupa toda largura */
+  .search {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 56px !important;
+    padding: 18px 16px !important;
+    font-size: 18px !important;
+  }
+
+  /* Oculta KPIs no tablet (modo retrato) */
+  .kpis {
+    display: none !important;
+  }
+
+  /* Oculta também o subtítulo dos cards */
+  #subtitleCards {
+    display: none !important;
+  }
+
+  /* Cards em 2 colunas */
+  .cardsWrap {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  /* Topbar empilhado */
+  .topbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .topbarRight {
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .chip,
+  .user {
+    flex: 1 !important;
+    min-height: 56px !important;
+  }
+
+  /* Navegação maior */
+  .navItem {
+    padding: 16px 16px !important;
+    font-size: 16px !important;
+    min-height: 54px !important;
+  }
+
+  /* Sidebar oculta em retrato */
+  .sidebar {
+    display: none !important;
+  }
+
+  .main {
+    padding: 16px !important;
+  }
+
+  /* Grid principal em coluna única */
+  .grid2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Ajusta tabela */
+  .table th,
+  .table td {
+    padding: 16px !important;
+    font-size: 15px !important;
+  }
+
+  /* Toggle maior */
+  .toggle {
+    width: 68px !important;
+    height: 40px !important;
+  }
+
+  .toggle::after {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .toggle.on::after {
+    left: 32px !important;
+  }
+
+  /* Scrollbar mais grossa */
+  .cardsWrap::-webkit-scrollbar,
+  .tableWrap::-webkit-scrollbar {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* Ajustes gerais para touch em tablets (ambas orientações) */
+@media (min-width: 600px) and (max-width: 1280px) and (pointer: coarse) {
+  /* Garante que todos elementos clicáveis tenham pelo menos 44px */
+  button,
+  a,
+  input[type="checkbox"],
+  input[type="radio"],
+  .toggle {
+    min-height: 44px !important;
+    touch-action: manipulation !important;
+  }
+
+  /* Evita zoom em inputs no iOS/Android */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Melhora feedback de toque */
+  button:active,
+  .btn:active,
+  .cardBtn:active,
+  .navItem:active {
+    transform: scale(0.98) !important;
+    transition: transform 0.1s !important;
+  }
+}
